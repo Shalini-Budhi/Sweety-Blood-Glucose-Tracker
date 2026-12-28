@@ -1,17 +1,15 @@
 
-const API_URL = `${import.meta.env.VITE_API_URL}/api/auth`;
+const API_URL = `${import.meta.env.VITE_API_URL}/api/readings`;
 
-
-// Reusable API request
 async function apiRequest(endpoint, options = {}) {
-  const token = options.token;
+  const { token, ...fetchOptions } = options;
 
   const response = await fetch(`${API_URL}${endpoint}`, {
-    ...options,
+    ...fetchOptions,
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
-      ...options.headers,
+      ...fetchOptions.headers,
     },
   });
 
@@ -24,30 +22,26 @@ async function apiRequest(endpoint, options = {}) {
   return data;
 }
 
-// Add reading
 export async function addReading(readingData, token) {
-  return apiRequest("", {
+  return apiRequest("/", {
     method: "POST",
     token,
     body: JSON.stringify(readingData),
   });
 }
 
-// Get all readings
 export async function getReadings(token) {
-  const data = await apiRequest("", {
+  const data = await apiRequest("/", {
     method: "GET",
     token,
   });
 
-  // MongoDB uses _id; existing React components use id
   return (data.readings || []).map((reading) => ({
     ...reading,
     id: reading._id,
   }));
 }
 
-// Get single reading
 export async function getReadingById(id, token) {
   return apiRequest(`/${id}`, {
     method: "GET",
@@ -55,7 +49,6 @@ export async function getReadingById(id, token) {
   });
 }
 
-// Update reading
 export async function updateReading(id, readingData, token) {
   return apiRequest(`/${id}`, {
     method: "PUT",
@@ -64,7 +57,6 @@ export async function updateReading(id, readingData, token) {
   });
 }
 
-// Delete reading
 export async function deleteReading(id, token) {
   return apiRequest(`/${id}`, {
     method: "DELETE",

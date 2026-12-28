@@ -40,6 +40,12 @@ export default function Signup() {
       return "Please enter your email address.";
     }
 
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(form.email.trim())) {
+      return "Please enter a valid email address.";
+    }
+
     if (form.password.length < 8) {
       return "Password must contain at least 8 characters.";
     }
@@ -62,18 +68,21 @@ export default function Signup() {
       setLoading(true);
       setError("");
 
-      await signupUser({
+      const response = await signupUser({
         name: form.name.trim(),
         email: form.email.trim().toLowerCase(),
         password: form.password,
       });
 
-      navigate("/login", {
-        state: { message: "Registration successful. Please login." },
-      });
-
+      if (response.success) {
+        navigate("/login", {
+          state: {
+            message: "Registration successful. Please login.",
+          },
+        });
+      }
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Unable to create account. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -81,7 +90,7 @@ export default function Signup() {
 
   return (
     <div className="auth-page signup-auth">
-
+      {/* Left Section */}
       <section className="auth-promo">
         <div className="brand auth-brand">
           <span className="brand-drop">♦</span>
@@ -116,13 +125,14 @@ export default function Signup() {
         <span className="art-leaf leaf-two">♥</span>
       </section>
 
+      {/* Right Section */}
       <section className="auth-card signup-card">
         <h2>Create Your Account</h2>
 
         <p className="muted">Join Sweety today!</p>
 
         <form onSubmit={handleSubmit}>
-
+          {/* Name */}
           <label className="auth-input">
             <span>♙</span>
 
@@ -132,10 +142,12 @@ export default function Signup() {
               placeholder="Full Name"
               value={form.name}
               onChange={handleChange}
+              autoComplete="name"
               required
             />
           </label>
 
+          {/* Email */}
           <label className="auth-input">
             <span>✉</span>
 
@@ -145,10 +157,12 @@ export default function Signup() {
               placeholder="Email Address"
               value={form.email}
               onChange={handleChange}
+              autoComplete="email"
               required
             />
           </label>
 
+          {/* Password */}
           <label className="auth-input">
             <span>♙</span>
 
@@ -158,15 +172,20 @@ export default function Signup() {
               placeholder="Password"
               value={form.password}
               onChange={handleChange}
+              autoComplete="new-password"
               minLength={8}
               required
             />
           </label>
 
+          {/* Error Message */}
           {error && (
-            <p className="form-error">{error}</p>
+            <p className="form-error" role="alert">
+              {error}
+            </p>
           )}
 
+          {/* Submit Button */}
           <button
             type="submit"
             className="primary-btn full"
@@ -174,15 +193,14 @@ export default function Signup() {
           >
             {loading ? "Creating Account..." : "Sign Up"}
           </button>
-
         </form>
 
+        {/* Login Link */}
         <p className="auth-footer">
           Already have an account?
           <Link to="/login"> Login</Link>
         </p>
       </section>
-
     </div>
   );
 }

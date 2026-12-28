@@ -1,5 +1,6 @@
 const API_URL = `${import.meta.env.VITE_API_URL}/api/auth`;
 
+
 // Get report from backend
 export async function getReport(type, date, token) {
 
@@ -46,3 +47,5 @@ export async function getReport(type, date, token) {
     throw error;
   }
 }
+
+export default API_URL;

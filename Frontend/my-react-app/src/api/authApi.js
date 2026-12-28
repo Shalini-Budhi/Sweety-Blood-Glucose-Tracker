@@ -1,6 +1,8 @@
 
 const API_URL = `${import.meta.env.VITE_API_URL}/api/auth`;
 
+
+
 async function sendRequest(endpoint, userData) {
   const response = await fetch(`${API_URL}/${endpoint}`, {
     method: "POST",
@@ -26,3 +28,5 @@ export function signupUser(userData) {
 export function loginUser(userData) {
   return sendRequest("login", userData);
 }
+
+export default API_URL;

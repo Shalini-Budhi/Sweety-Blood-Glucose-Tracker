@@ -1,6 +1,7 @@
 
 const API_URL = `${import.meta.env.VITE_API_URL}/api/auth`;
 
+
 // Reusable API request
 async function apiRequest(endpoint, options = {}) {
   const token = options.token;
@@ -70,3 +71,5 @@ export async function deleteReading(id, token) {
     token,
   });
 }
+
+export default API_URL;

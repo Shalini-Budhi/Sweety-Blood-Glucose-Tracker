@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const express = require("express");
@@ -12,11 +13,22 @@ const reportRoutes = require("./src/routes/reportRoutes");
 
 const app = express();
 
-// Middleware
-app.use(cors({
-  origin: "http://localhost:5173",
-}));
+// Allowed frontend domains
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://sweety-blood-glucose-tracker-ten.vercel.app"
+];
 
+// CORS middleware
+app.use(
+  cors({
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+  })
+);
+
+// Parse JSON
 app.use(express.json());
 
 // API routes
@@ -28,7 +40,7 @@ app.use("/api/reports", reportRoutes);
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "Sweety API is running",
+    message: "Sweety API is running"
   });
 });
 
@@ -37,7 +49,7 @@ const PORT = process.env.PORT || 9000;
 
 connectDB()
   .then(() => {
-    app.listen(PORT, () => {
+    app.listen(PORT, "0.0.0.0", () => {
       console.log(`Server started on port ${PORT}`);
     });
   })

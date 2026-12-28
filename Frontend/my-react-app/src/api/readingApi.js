@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:9000/api/readings";
+const API_URL = `${import.meta.env.VITE_API_URL}/api/auth`;
 
 // Reusable API request
 async function apiRequest(endpoint, options = {}) {

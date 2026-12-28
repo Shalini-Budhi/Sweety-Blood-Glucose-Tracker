@@ -1,0 +1,15 @@
+.reports h1 {
+  margin-top: 0;
+  color: var(--dark);
+}
+
+.reports > label {
+  max-width: 440px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}

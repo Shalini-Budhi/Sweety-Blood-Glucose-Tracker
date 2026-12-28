@@ -1,0 +1,8 @@
+.signup-page h1 {
+  margin: 0;
+  color: var(--dark);
+}
+
+.signup-page form {
+  border-top: 4px solid var(--dark);
+}

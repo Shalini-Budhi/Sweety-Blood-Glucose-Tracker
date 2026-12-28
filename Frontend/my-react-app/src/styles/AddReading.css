@@ -1,0 +1,8 @@
+.add-reading {
+  max-width: 440px;
+}
+
+.add-reading h1 {
+  margin: 0;
+  color: var(--dark);
+}

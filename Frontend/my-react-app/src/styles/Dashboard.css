@@ -1,0 +1,8 @@
+.dashboard h1 {
+  margin-top: 0;
+  color: var(--dark);
+}
+
+.dashboard h2 {
+  margin-top: 32px;
+}

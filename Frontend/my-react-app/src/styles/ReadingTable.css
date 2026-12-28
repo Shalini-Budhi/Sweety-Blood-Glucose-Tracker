@@ -1,0 +1,16 @@
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-wrap th,
+.table-wrap td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}

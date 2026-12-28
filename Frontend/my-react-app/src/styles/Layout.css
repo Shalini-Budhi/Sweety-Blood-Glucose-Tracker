@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
+}
+
+
+/* ==========================================================================
+   Sidebar
+   ========================================================================== */
+
+.sidebar {
+  width: 210px;
+  background: var(--dark);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 16px;
+}
+
+.sidebar a,
+.sidebar .brand {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.sidebar a.active {
+  background: var(--primary);
+}
+
+.logout {
+  margin-top: auto;
+}
+
+
+/* ==========================================================================
+   Responsive: mobile (max 700px)
+   ========================================================================== */
+
+@media (max-width: 700px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .logout {
+    margin-top: 0;
+  }
+
+  .content {
+    padding: 16px;
+  }
+}

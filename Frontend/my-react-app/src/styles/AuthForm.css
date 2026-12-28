@@ -1,0 +1,18 @@
+.auth {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 24px;
+}
+
+.auth-intro {
+  max-width: 320px;
+}
+
+.auth form {
+  width: 100%;
+  max-width: 380px;
+}

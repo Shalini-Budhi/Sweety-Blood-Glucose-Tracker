@@ -1,0 +1,7 @@
+.error {
+  color: var(--error);
+  background: #fee2e2;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 0;
+}

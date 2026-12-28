@@ -1,0 +1,2 @@
+.readings h1 { margin-top: 0; color: var(--dark); }
+.readings > label { max-width: 440px; }
